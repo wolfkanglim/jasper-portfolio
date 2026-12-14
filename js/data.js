@@ -221,7 +221,7 @@ const I18N = {
     'float.instagram': '인스타그램',
     'float.full': '전체 연락처',
 
-    'footer.rights': '© 2026 김유나. All rights reserved.',
+    'footer.rights': '© 2026 자스퍼 임. All rights reserved.',
     'footer.back': '맨 위로',
 
     'lightbox.client': '클라이언트',
@@ -344,7 +344,7 @@ const DATA = {
   role:    { en: 'Model · Editorial / Commercial / Runway', ko: '모델 · 에디토리얼 / 커머셜 / 런웨이', fr: 'Mannequin · Éditorial / Commercial / Défilé' },
   bio: {
     en: "I'm Jasper, a Seoul-based fashion model working across editorial, beauty and commercial campaigns. With a background in contemporary dance, I bring movement, quiet confidence and adaptability to every set. Available for bookings in Korea and worldwide.",
-    ko: '서울을 기반으로 활동하는 패션 모델 김유나입니다. 에디토리얼, 뷰티, 커머셜 캠페인을 중심으로 작업하며, 현대무용을 전공한 경험을 살려 움직임과 자신감을 프로젝트에 더합니다. 국내외 섭외 가능합니다.',
+    ko: '서울을 기반으로 활동하는 패션 모델 자스퍼 임입니다. 에디토리얼, 뷰티, 커머셜 캠페인을 중심으로 작업하며, 현대무용을 전공한 경험을 살려 움직임과 자신감을 프로젝트에 더합니다. 국내외 섭외 가능합니다.',
     fr: "Je suis Jasper, mannequin mode basée à Séoul, travaillant dans l’éditorial, la beauté et les campagnes commerciales. Avec une formation en danse contemporaine, j’apporte du mouvement, une confiance calme et de l’adaptabilité à chaque plateau. Disponible pour des réservations en Corée et dans le monde entier."
   },
   location: { en: 'Seoul · Worldwide', ko: '서울 · 글로벌', fr: 'Séoul · International' },
@@ -444,29 +444,29 @@ const DATA = {
   performances: [
     {
       id: 'perf-1',
-      title: { en: 'Reading Book', ko: '책 앍어주기', fr: 'Passage sur le podium' },
-      description: { en: 'Talking Book', ko: '전자책 음성.', fr: 'Un instant rapide des coulisses au podium.' },
+      title: { en: 'voice Musick', ko: '목서리 음악', fr: '' },
+      description: { en: 'Voice Performance in Music', ko: '숨소리와 목소리 음악.', fr: '' },
       video: './videos/performance-music1.mp4',
       poster: ''
     },
     {
       id: 'perf-2',
-      title: { en: 'Editorial Flow', ko: '에디토리얼 플로우', fr: 'Fluidité éditoriale' },
-      description: { en: 'Soft movement for an editorial set.', ko: '에디토리얼 세트를 위한 부드러운 무브먼트.', fr: 'Un mouvement doux pour un plateau éditorial.' },
+      title: { en: 'Reading Book 1', ko: '책 읽어주기', fr: '' },
+      description: { en: 'Soft voice for Talking Book', ko: '책 읽어주는 목소리', fr: '' },
       video: './videos/performance-reading1.mp4',
     
     },
     {
       id: 'perf-3',
-      title: { en: 'Vocal Music work', ko: '보칼 ', fr: 'Gros plan beauté' },
-      description: { en: 'Vocal Music', ko: '아트', fr: 'Une capture beauté en lumière naturelle.' },
+      title: { en: 'Reading Book 2', ko: '책 읽어주기', fr: '' },
+      description: { en: 'Soft voice for Talking Book', ko: '책 읽어주는 목소리', fr: '' },
       video: './videos/performance-reading2.mp4',
       poster: ''
     },
     {
       id: 'perf-4',
-      title: { en: 'Voice Work with Music', ko: '음악 속의 목소리', fr: 'Mouvement en studio' },
-      description: { en: 'Vpoce Vocal Works Music.', ko: '움악과 함께하는 목소리', fr: 'Des lignes de studio épurées en mouvement.' },
+    title: { en: 'Reading Book 3', ko: '책 읽어주기', fr: '' },
+      description: { en: 'Soft voice for Talking Book', ko: '책 읽어주는 목소리', fr: '' },
       video: './videos/performance-reading3.mp4',
       poster: ''
     }
@@ -478,7 +478,7 @@ const DATA = {
   /* ---------- testimonials (placeholders — SWAP) ---------- */
   testimonials: [
     {
-      quote: { en: 'Jasper has that rare ability to fill a frame without ever overpowering it. The crew was completely captivated.', ko: '유나는 프레임을 압도하지 않으면서도 채워 넣는 드문 능력을 가지고 있습니다. 스태프 모두가 매료되었습니다.', fr: 'Jasper a cette rare capacité à remplir un cadre sans jamais le dominer. Toute l’équipe était captivée.' },
+      quote: { en: 'Jasper has that rare ability to fill a frame without ever overpowering it. The crew was completely captivated.', ko: '자스포는 프레임을 압도하지 않으면서도 채워 넣는 드문 능력을 가지고 있습니다. 스태프 모두가 매료되었습니다.', fr: 'Jasper a cette rare capacité à remplir un cadre sans jamais le dominer. Toute l’équipe était captivée.' },
       name: 'Jihoon Lee', role: { en: 'Fashion Photographer', ko: '패션 포토그래퍼', fr: 'Photographe de mode' }
     },
     {
