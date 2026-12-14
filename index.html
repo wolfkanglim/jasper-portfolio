@@ -183,7 +183,7 @@
           </div>
         </div>
 
-        <div id="performances-grid" class="grid grid-cols-5 gap-2 sm:gap-4"></div>
+        <div id="performances-grid" class="grid grid-cols-2 gap-2 sm:gap-4"></div>
         <p id="performances-empty" class="hidden text-center text-stone-500 text-sm py-12" data-i18n="performances.empty"></p>
       </div>
     </section>
@@ -352,6 +352,27 @@
           <button type="button" id="performance-cancel-btn" class="btn-outline flex-1 justify-center" data-i18n="performances.cancel">Cancel</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ============ FULL-SCREEN PERFORMANCE PLAYER ============ -->
+  <div id="performance-player" class="perf-player fixed inset-0 z-[108] hidden items-center justify-center" role="dialog" aria-modal="true" aria-label="Performance video">
+    <div class="perf-player-backdrop"></div>
+    <div id="perf-player-stage" class="perf-player-stage">
+      <div id="perf-player-frame" class="perf-player-frame">
+        <video id="perf-player-video" class="perf-player-video" controls playsinline preload="auto"></video>
+        <div class="perf-player-top">
+          <div class="perf-player-meta">
+            <p id="perf-player-count" class="perf-player-count"></p>
+            <h3 id="perf-player-title" class="perf-player-title"></h3>
+            <p id="perf-player-desc" class="perf-player-desc"></p>
+            <p class="perf-player-hint"><i class="ph ph-arrows-down-up"></i><span data-i18n="performances.swipeHint"></span></p>
+          </div>
+          <button type="button" id="perf-player-close" class="perf-player-close" aria-label="Close">
+            <i class="ph ph-x text-xl"></i>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 

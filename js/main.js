@@ -16,7 +16,7 @@
   let revealObserver = null;
   let performances = [];
   const PERF_KEY = 'model-portfolio-performances';
-  const PERF_MAX = 5;
+  const PERF_MAX = 4;
 
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -64,15 +64,23 @@
   --------------------------------------------------------- */
   const uid = () => 'perf-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
 
+  function normalizePerformances(list) {
+    // Only real, playable shorts are kept — never more than PERF_MAX.
+    return (Array.isArray(list) ? list : [])
+      .filter((item) => item && item.video)
+      .slice(0, PERF_MAX)
+      .map((item) => ({ ...item }));
+  }
+
   function loadPerformances() {
     try {
       const raw = localStorage.getItem(PERF_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed.slice(0, PERF_MAX);
+        if (Array.isArray(parsed)) return normalizePerformances(parsed);
       }
     } catch (_) { /* ignore */ }
-    return DATA.performances.slice(0, PERF_MAX).map((item) => ({ ...item }));
+    return normalizePerformances(DATA.performances);
   }
 
   function savePerformances() {

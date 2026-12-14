@@ -62,7 +62,7 @@ const I18N = {
 
     'performances.eyebrow': '03 / Performances',
     'performances.heading': 'Performances',
-    'performances.intro': 'Short-form moments from shoots, runway, and behind the scenes. Upload up to 5 shorts from your computer.',
+    'performances.intro': 'Short-form moments from shoots, runway, and behind the scenes. Upload up to 4 shorts from your computer.',
     'performances.upload': 'Upload Short',
     'performances.edit': 'Edit',
     'performances.delete': 'Delete',
@@ -82,7 +82,7 @@ const I18N = {
     'performances.updated': 'Short updated.',
     'performances.uploaded': 'Short uploaded.',
     'performances.saveError': 'Could not save this short.',
-    'performances.limitReached': 'You can upload up to 5 shorts only.',
+    'performances.limitReached': 'You can upload up to 4 shorts only.',
 
     'clients.eyebrow': 'Selected clients & publications',
 
@@ -165,7 +165,7 @@ const I18N = {
 
     'performances.eyebrow': '03 / 퍼포먼스',
     'performances.heading': '퍼포먼스',
-    'performances.intro': '촬영, 런웨이, 비하인드 씬의 숏폼 순간들. 컴퓨터에서 숏 영상을 최대 5개까지 업로드할 수 있습니다.',
+    'performances.intro': '촬영, 런웨이, 비하인드 씬의 숏폼 순간들. 컴퓨터에서 숏 영상을 최대 4개까지 업로드할 수 있습니다.',
     'performances.upload': '숏 업로드',
     'performances.edit': '수정',
     'performances.delete': '삭제',
@@ -185,7 +185,7 @@ const I18N = {
     'performances.updated': '숏이 수정되었습니다.',
     'performances.uploaded': '숏이 업로드되었습니다.',
     'performances.saveError': '숏을 저장할 수 없습니다.',
-    'performances.limitReached': '숏 영상은 최대 5개까지만 업로드할 수 있습니다.',
+    'performances.limitReached': '숏 영상은 최대 4개까지만 업로드할 수 있습니다.',
 
     'clients.eyebrow': '주요 클라이언트 및 매체',
 
@@ -269,7 +269,7 @@ const I18N = {
 
     'performances.eyebrow': '03 / Performances',
     'performances.heading': 'Performances',
-    'performances.intro': 'Moments courts issus de shootings, défilés et coulisses. Téléchargez jusqu’à 5 courts métrages depuis votre ordinateur.',
+    'performances.intro': 'Moments courts issus de shootings, défilés et coulisses. Téléchargez jusqu’à 4 courts métrages depuis votre ordinateur.',
     'performances.upload': 'Télécharger un short',
     'performances.edit': 'Modifier',
     'performances.delete': 'Supprimer',
@@ -289,7 +289,7 @@ const I18N = {
     'performances.updated': 'Short mis à jour.',
     'performances.uploaded': 'Short téléchargé.',
     'performances.saveError': 'Impossible d’enregistrer ce short.',
-    'performances.limitReached': 'Vous pouvez télécharger jusqu’à 5 shorts seulement.',
+    'performances.limitReached': 'Vous pouvez télécharger jusqu’à 4 shorts seulement.',
 
     'clients.eyebrow': 'Clients et publications sélectionnés',
 
@@ -440,7 +440,7 @@ const DATA = {
     }
   ],
 
-  /* ---------- performances / shorts (upload only, max 5) ---------- */
+  /* ---------- performances / shorts (upload only, max 4) ---------- */
   performances: [
     {
       id: 'perf-1',
@@ -468,13 +468,6 @@ const DATA = {
       title: { en: 'Voice Work with Music', ko: '음악 속의 목소리', fr: 'Mouvement en studio' },
       description: { en: 'Vpoce Vocal Works Music.', ko: '움악과 함께하는 목소리', fr: 'Des lignes de studio épurées en mouvement.' },
       video: './videos/performance-reading3.mp4',
-      poster: ''
-    },
-    {
-      id: 'perf-5',
-      title: { en: 'Curtain Call', ko: '연극이 끝나고', fr: 'Lumières de la ville' },
-      description: { en: 'Curtain Call Vowl', ko: '커튼 톨', fr: 'Ambiance et attitude dans les rues nocturnes.' },
-      video: '',
       poster: ''
     }
   ],
