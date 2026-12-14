@@ -23,11 +23,11 @@ body { background: var(--ink); }
 .scroll-longboard {
   position: fixed;
   top: 5.5rem;
-  right: 12%;
+  right: 6%;
   z-index: 1;
   display: block;
   width: 250px;
-  width: 10%;
+  width: 7%;
   text-decoration: none;
   user-select: none;
   will-change: transform;
