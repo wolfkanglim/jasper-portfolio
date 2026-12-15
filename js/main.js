@@ -15,6 +15,8 @@
   let toastTimer = null;
   let revealObserver = null;
   let performances = [];
+  let perfPlayerIndex = 0;
+  let perfPlayerOpen = false;
   const PERF_KEY = 'model-portfolio-performances';
   const PERF_MAX = 4;
 
@@ -219,7 +221,7 @@
       const posterAttr = item.poster ? ` poster="${escapeHtml(item.poster)}"` : '';
       const videoSrc = item.video ? escapeHtml(item.video) : '';
       return `
-        <article class="performance-card glass rounded-sm overflow-hidden reveal group">
+        <article class="performance-card glass rounded-sm overflow-hidden reveal group cursor-pointer" data-perf-id="${item.id}">
           <div class="performance-media relative bg-black/40">
             ${videoSrc
               ? `<video class="performance-video w-full h-full object-cover" src="${videoSrc}"${posterAttr} muted loop playsinline preload="metadata"></video>
@@ -238,6 +240,88 @@
     }).join('');
 
     observeReveals(grid);
+  }
+
+  /* ---------------------------------------------------------
+     Full-screen performance player
+     - opens at screen size and starts playing with sound
+     - when a short ends the next one plays automatically
+  --------------------------------------------------------- */
+  function setPlayerMeta(index) {
+    const item = performances[index];
+    if (!item) return;
+    $('#perf-player-count').textContent = `${index + 1} / ${performances.length}`;
+    $('#perf-player-title').textContent = t(item.title);
+    $('#perf-player-desc').textContent = t(item.description);
+  }
+
+  function playPerformanceAt(index) {
+    const item = performances[index];
+    if (!item || !item.video) return;
+    perfPlayerIndex = index;
+
+    const video = $('#perf-player-video');
+    video.pause();
+    video.src = item.video;
+    if (item.poster) {
+      video.poster = item.poster;
+    } else {
+      video.removeAttribute('poster');
+    }
+    video.muted = false;
+    video.volume = 1;
+    setPlayerMeta(index);
+    video.load();
+
+    // Start with sound. If the browser blocks unmuted autoplay, fall back to
+    // muted playback and tell the visitor how to turn the audio back on.
+    const started = video.play();
+    if (started && typeof started.catch === 'function') {
+      started.catch(() => {
+        if (!perfPlayerOpen) return;
+        video.muted = true;
+        video.play().catch(() => {});
+        showToast(tr('performances.unmuteHint'));
+      });
+    }
+  }
+
+  function openPerformancePlayer(index) {
+    if (!performances.length) return;
+    perfPlayerOpen = true;
+    const player = $('#performance-player');
+    player.classList.remove('hidden');
+    player.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    playPerformanceAt(((index % performances.length) + performances.length) % performances.length);
+    $('#perf-player-close').focus({ preventScroll: true });
+  }
+
+  function closePerformancePlayer() {
+    const player = $('#performance-player');
+    if (!player || player.classList.contains('hidden')) return;
+    const video = $('#perf-player-video');
+    perfPlayerOpen = false;
+    video.pause();
+    video.muted = true;
+    video.removeAttribute('src');
+    video.load();
+    player.classList.add('hidden');
+    player.classList.remove('flex');
+    if ($('#performance-modal').classList.contains('hidden') && $('#lightbox').classList.contains('hidden')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function stepPerformancePlayer(delta) {
+    if (!performances.length) return;
+    const n = performances.length;
+    playPerformanceAt((perfPlayerIndex + delta + n) % n);
+  }
+
+  function playNextPerformance() {
+    // Auto-advance, looping back to the first short after the last one.
+    stepPerformancePlayer(1);
   }
 
   /* ---------------------------------------------------------
@@ -483,6 +567,13 @@
         if (e.key === 'Escape') closePerformanceModal();
         return;
       }
+      const playerOpen = !$('#performance-player').classList.contains('hidden');
+      if (playerOpen) {
+        if (e.key === 'Escape') closePerformancePlayer();
+        if (e.key === 'ArrowRight') stepPerformancePlayer(1);
+        if (e.key === 'ArrowLeft') stepPerformancePlayer(-1);
+        return;
+      }
       if ($('#lightbox').classList.contains('hidden')) return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') stepLightbox(-1);
@@ -614,44 +705,19 @@
     $('#performance-form').addEventListener('submit', handlePerformanceSubmit);
 
     $('#performances-grid').addEventListener('click', (e) => {
-      const playBtn = e.target.closest('[data-perf-play]');
-      if (!playBtn) return;
-      const card = playBtn.closest('.performance-card');
-      const video = card ? card.querySelector('video') : null;
-      if (!video) return;
-      if (video.paused) {
-        $$('#performances-grid video').forEach((v) => {
-          if (v !== video) {
-            v.pause();
-            v.controls = false;
-            v.closest('.performance-card')?.classList.remove('is-playing');
-          }
-        });
-        video.controls = true;
-        video.play().catch(() => {});
-        card.classList.add('is-playing');
-      } else {
-        video.pause();
-        video.controls = false;
-        card.classList.remove('is-playing');
-      }
+      const card = e.target.closest('.performance-card');
+      if (!card) return;
+      const index = performances.findIndex((p) => p.id === card.dataset.perfId);
+      openPerformancePlayer(index < 0 ? 0 : index);
     });
 
-    $('#performances-grid').addEventListener('ended', (e) => {
-      if (e.target.tagName === 'VIDEO') {
-        e.target.controls = false;
-        e.target.closest('.performance-card')?.classList.remove('is-playing');
-      }
-    }, true);
-    $('#performances-grid').addEventListener('pause', (e) => {
-      if (e.target.tagName === 'VIDEO') {
-        e.target.controls = false;
-        e.target.closest('.performance-card')?.classList.remove('is-playing');
-      }
-    }, true);
-    $('#performances-grid').addEventListener('play', (e) => {
-      if (e.target.tagName === 'VIDEO') e.target.closest('.performance-card')?.classList.add('is-playing');
-    }, true);
+    $('#perf-player-close').addEventListener('click', closePerformancePlayer);
+    $('#performance-player').addEventListener('click', (e) => {
+      if (e.target.closest('#perf-player-stage') === null) closePerformancePlayer();
+    });
+
+    const playerVideo = $('#perf-player-video');
+    playerVideo.addEventListener('ended', playNextPerformance);
   }
 
   /* ---------------------------------------------------------
