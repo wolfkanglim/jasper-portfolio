@@ -612,6 +612,9 @@
       }
     });
 
+    let mailClientOpened = false;
+    window.addEventListener('blur', () => { mailClientOpened = true; });
+
     $('#contact-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(e.currentTarget);
@@ -621,7 +624,24 @@
       const message = data.get('message').toString().trim();
       const subject = `[Portfolio Enquiry] ${project} — ${name}`;
       const body = `Name: ${name}\nEmail: ${email}\nProject: ${project}\n\n${message}`;
-      window.location.href = `${DATA.contact.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = `${DATA.contact.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      // Deliver the enquiry to DATA.contact.email through the visitor's mail client.
+      mailClientOpened = false;
+      window.location.href = mailto;
+      showToast(tr('toast.emailOpening'));
+
+      // No mail client registered? Copy the composed enquiry so it can be sent by hand.
+      setTimeout(async () => {
+        if (mailClientOpened) return;
+        const full = `${DATA.contact.email}\n\nSubject: ${subject}\n\n${body}`;
+        try {
+          await navigator.clipboard.writeText(full);
+          showToast(tr('toast.emailFallbackCopy'));
+        } catch (err) {
+          showToast(`${tr('toast.emailFallback')} ${DATA.contact.email}`);
+        }
+      }, 1500);
     });
 
     initPerformanceEvents();

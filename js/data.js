@@ -129,7 +129,10 @@ const I18N = {
     'lightbox.close': 'Close',
     'toast.showreel': 'Add your showreel URL in js/data.js to enable playback.',
     'toast.copied': 'Copied to clipboard',
-    'toast.copyFail': 'Copy failed — please select the text manually.'
+    'toast.copyFail': 'Copy failed — please select the text manually.',
+    'toast.emailOpening': 'Opening your email app — press Send to deliver your enquiry.',
+    'toast.emailFallbackCopy': 'No mail app found — the message was copied. Send it to Jasperlim.bookings@gmail.com.',
+    'toast.emailFallback': 'Please send your enquiry to'
   },
 
   ko: {
@@ -234,7 +237,10 @@ const I18N = {
     'lightbox.close': '닫기',
     'toast.showreel': 'js/data.js에 쇼릴 URL을 추가하면 재생할 수 있습니다.',
     'toast.copied': '클립보드에 복사되었습니다',
-    'toast.copyFail': '복사에 실패했습니다. 텍스트를 직접 선택해 주세요.'
+    'toast.copyFail': '복사에 실패했습니다. 텍스트를 직접 선택해 주세요.',
+    'toast.emailOpening': '이메일 앱이 열립니다. 전송 버튼을 눌러 문의를 보내주세요.',
+    'toast.emailFallbackCopy': '메일 앱을 찾지 못해 내용을 복사했습니다. Jasperlim.bookings@gmail.com 으로 보내주세요.',
+    'toast.emailFallback': '문의는 다음 주소로 보내주세요:'
   },
 
   fr: {
@@ -340,7 +346,10 @@ const I18N = {
     'lightbox.close': 'Fermer',
     'toast.showreel': 'Ajoutez l’URL de votre showreel dans js/data.js pour activer la lecture.',
     'toast.copied': 'Copié dans le presse-papiers',
-    'toast.copyFail': 'Échec de la copie — veuillez sélectionner le texte manuellement.'
+    'toast.copyFail': 'Échec de la copie — veuillez sélectionner le texte manuellement.',
+    'toast.emailOpening': 'Ouverture de votre application e-mail — appuyez sur Envoyer pour finaliser.',
+    'toast.emailFallbackCopy': 'Aucune application e-mail détectée — le message a été copié. Envoyez-le à Jasperlim.bookings@gmail.com.',
+    'toast.emailFallback': 'Veuillez envoyer votre demande à'
   }
 };
 
@@ -499,9 +508,9 @@ const DATA = {
 
   /* ---------- contact (SWAP ALL) ---------- */
   contact: {
-    email: 'hello@Jasperkim.com',
+    email: 'Jasperlim.bookings@gmail.com',
     phone: '+82 10 1234 5678',
-    emailHref: 'mailto:hello@Jasperkim.com',
+    emailHref: 'mailto:Jasperlim.bookings@gmail.com',
     phoneHref: 'tel:+821012345678'
   },
 
